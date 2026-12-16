@@ -489,21 +489,45 @@ const nav=document.getElementById('nav');
 const top=document.createElement('div');top.style.cssText='position:absolute;top:0;height:8px;width:1px';document.body.prepend(top);
 new IntersectionObserver(([e])=>nav.classList.toggle('scrolled',!e.isIntersecting)).observe(top);
 
-/* demo forms: send via FormSubmit, without leaving the page */
-const ENDPOINT='https://formsubmit.co/ajax/thijspostma4@gmail.com';
+/* demo forms: send without leaving the page.
+   With a Web3Forms key set below, requests go to Web3Forms (fast);
+   otherwise to FormSubmit. Never wait longer than 15 s, and on failure
+   offer a ready-made e-mail so no request is lost. */
+const WEB3FORMS_KEY='';
+const TO='thijspostma4@gmail.com';
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 async function send(form){
   const data=Object.fromEntries(new FormData(form));
   if(data._honey) return true;
   delete data._honey;delete data._next;
-  data._template='table';data._captcha='false';
-  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||String(j.success)!=='true') throw new Error(j.message||r.status);
-  return true;
+  let url,body;
+  if(WEB3FORMS_KEY){
+    url='https://api.web3forms.com/submit';
+    const {_subject,...rest}=data;
+    body={access_key:WEB3FORMS_KEY,subject:_subject,from_name:'omadence.nl',replyto:data.email,...rest};
+  }else{
+    url='https://formsubmit.co/ajax/'+TO;
+    body={...data,_template:'table',_captcha:'false'};
+  }
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true') throw new Error(j.message||r.status);
+    return true;
+  }finally{clearTimeout(timer)}
 }
 function busy(btn,on){btn.disabled=on;btn.classList.toggle('busy',on);btn.querySelector('.lbl').textContent=on?'Versturen…':'Demo aanvragen'}
-const FAIL='Versturen lukte niet. Probeer het opnieuw, of mail ons direct op thijspostma4@gmail.com.';
+function fail(el,form){
+  const f=Object.fromEntries(new FormData(form));
+  const body=['Hallo Omadence,','','Ik wil graag een demo van de ledenapp.','',
+    'E-mail: '+(f.email||''),f.naam?'Naam: '+f.naam:null,f.club?'Club: '+f.club:null,f.bericht?'\n'+f.bericht:null].filter(x=>x!==null).join('\n');
+  const href='mailto:'+TO+'?subject='+encodeURIComponent('Demo-aanvraag')+'&body='+encodeURIComponent(body);
+  el.className=el.className.replace(/\b(ok|err)\b/g,'').trim()+' err';
+  el.textContent='Versturen via de website lukt nu even niet. ';
+  const a=document.createElement('a');a.href=href;a.textContent='Stuur je aanvraag per mail';a.style.color='inherit';a.style.fontWeight='700';
+  el.append(a,' (we hebben alles al voor je ingevuld).');
+}
 function thanks(email){
   document.getElementById('bedankt').innerHTML=`<div class="done" role="status" tabindex="-1"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#e8f7ed"/><path d="M23 37l9 9 17-18" stroke="#18a748" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Bedankt, we hebben je aanvraag!</h3><p>We nemen zo snel mogelijk contact met je op via <strong></strong>.</p></div>`;
   const d=document.querySelector('#bedankt .done');d.querySelector('strong').textContent=email;return d;
@@ -516,7 +540,7 @@ q.addEventListener('submit',async ev=>{
   if(!okEmail(qi.value)){qi.setAttribute('aria-invalid','true');qm.classList.add('err');qm.textContent='Vul een geldig e-mailadres in, bijvoorbeeld naam@vvjouwclub.nl.';qi.focus();return}
   qi.removeAttribute('aria-invalid');busy(qb,true);qm.textContent='';
   try{await send(q);q.querySelector('.row').hidden=true;qm.classList.add('ok');qm.textContent='Bedankt! We nemen snel contact met je op via '+qi.value.trim()+'.';thanks(qi.value.trim())}
-  catch(e){qm.classList.add('err');qm.textContent=FAIL}
+  catch(e){fail(qm,q)}
   finally{busy(qb,false)}
 });
 
@@ -528,7 +552,7 @@ d.addEventListener('submit',async ev=>{
   if(!okEmail(di.value)){di.setAttribute('aria-invalid','true');de.textContent=di.value.trim()?'Dit lijkt geen geldig e-mailadres. Controleer het, bijvoorbeeld naam@vvjouwclub.nl.':'Vul je e-mailadres in, dan nemen we contact met je op.';di.focus();return}
   busy(db,true);
   try{await send(d);thanks(di.value.trim()).focus()}
-  catch(e){ds.classList.add('err');ds.textContent=FAIL;busy(db,false)}
+  catch(e){fail(ds,d);busy(db,false)}
 });
 
 /* animated hero background (WebGL, brand greens); CSS gradient stays as fallback */
