@@ -133,7 +133,7 @@
   /* ---------- demoformulier ---------- */
   const form = $('#demo-form');
   if (form) {
-    const AAN = 'thijspostma4@gmail.com';
+    const AAN = 'team.omadence@gmail.com';
     const ENDPOINT = 'https://formsubmit.co/ajax/' + AAN;
     const email = $('#d-email'), fout = $('#d-email-fout'), status = $('#d-status'), knop = $('button[type=submit]', form);
     const geldig = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());

@@ -130,14 +130,15 @@ Dit zijn labmetingen met Lighthouse 12, gemeten op een lokale server. Het zijn g
 
 ## 9. Ongeverifieerde claims
 
-Dit zijn claims van het team die ik niet in de appschermen heb gezien:
+Deze claims van het team staan niet in de appschermen, maar zijn **door de eigenaar bevestigd** (23 december 2026):
 
 - aan- en afmelden voor trainingen, en dat de trainer ziet wie er komt;
-- inloggen met een e-mailcode zonder wachtwoord;
+- inloggen met een e-mailcode zonder wachtwoord.
+
+Nog niet apart bevestigd, maar volgen uit hetzelfde verhaal:
+
 - dat het team de opstelling direct ziet;
 - hulp bij het inrichten van de app.
-
-Deze staan op de site als functionaliteit. Bevestig ze, of laat ze weghalen.
 
 Niet gebruikt, omdat ze niet zijn aangetoond:
 
@@ -149,23 +150,21 @@ Niet gebruikt, omdat ze niet zijn aangetoond:
 
 ## 10. Ontbrekende beelden en bedrijfsgegevens
 
-- **Contactadres:** er is geen aangetoond @omadence.nl-adres. Overal staat nog `thijspostma4@gmail.com`, ook in JSON-LD en llms.txt. Vervang het zodra er een zakelijk adres is.
-- **Echte clubgegevens in beelden:** `img/aanmelden.webp` (KCVO) en `img/club.webp` (VIOS Vaassen) bevatten echte clublogo's. Ze worden niet meer gebruikt. Verwijder ze of maak ze opnieuw met een voorbeeldclub.
-- **Namen in schermen:**
-  - `img/home.webp` begroet "Thijs", de naam van een teamlid;
-  - `img/opstelling.webp` toont voornamen van spelers.
-  - Controleer of die fictief zijn of toestemming hebben.
+- **Contactadres:** er is nog geen @omadence.nl-adres. Op aanwijzing van de eigenaar staat overal `team.omadence@gmail.com`: in mail-links, het formulier, JSON-LD, privacy en llms.txt. Vervang het zodra er een zakelijk adres is.
+- **FormSubmit-activatie:** het formulier stuurt nu naar `team.omadence@gmail.com`. FormSubmit vraagt bij een nieuw adres eerst om activatie. Na de livegang verstuurt de eigenaar daarom één testaanvraag en klikt op de activatielink in die mailbox. Tot dan krijgen bezoekers de mail-link in plaats van een bevestiging, dus er gaat geen aanvraag verloren.
+- **Echte clubgegevens in beelden:** `img/aanmelden.webp` (KCVO) en `img/club.webp` (VIOS Vaassen) bevatten echte clublogo's. Ze worden niet meer gebruikt en blijven op aanwijzing van de eigenaar in de repo staan.
+- **Namen in schermen:** de namen in `img/home.webp` en `img/opstelling.webp` zijn volgens de eigenaar fictief.
 - **Team:**
   - er zijn geen teamfoto's, daarom gebruikt de site initialen;
   - de rollen komen uit eerdere input;
   - er zijn geen bio's verzonnen.
 - **Juridische gegevens:** KvK-nummer en vestigingsadres zijn onbekend en staan niet op de site.
-- **Onderzoekspagina:** die staat nog alleen op de laptop van de eigenaar en is niet in de repo gepusht. Hij is dus nog niet gecontroleerd en ook niet gekoppeld in navigatie of footer. Er staat geen dode link naar.
+- **Onderzoekspagina:** die is bewust nog niet opgenomen (akkoord eigenaar). Hij is niet gecontroleerd en niet gekoppeld; er staat geen dode link naar. Zodra hij in de repo staat, kan hij in navigatie, footer en sitemap.
 
 ## 11. Risico's
 
 - **FormSubmit is traag** (eerder gemeten: 19–90 s) en is een externe Amerikaanse dienst. Twee maatregelen vangen dit op: de time-out van 15 s en de mail-link. Een Web3Forms-key of een eigen endpoint ligt voor de hand, maar vraagt eerst toestemming.
-- **De privacypagina** beschrijft feitelijk wat de website doet. Ze is geen juridisch getoetste verklaring en moet door een mens worden nagelezen.
+- **De privacypagina** beschrijft feitelijk wat de website doet en is door de eigenaar akkoord bevonden. Ze is geen juridisch getoetste verklaring.
 - **Teamclaims** zoals aan- en afmelden en de e-mailcode staan op de site zonder dat ze in de schermen zijn gezien (zie punt 9).
 
 ## 12. Branch en commits
