@@ -1,0 +1,19 @@
+# Omadence
+
+> Omadence bouwt een clubapp voor Nederlandse amateurvoetbalverenigingen: clubnieuws, wedstrijden en uitslagen, een clubagenda, opstellingen, trainingsoefeningen met een tekenbord, ledenbeheer en rollen, in de naam, het logo en de kleuren van de eigen vereniging. Omadence is ontstaan als studentenonderneming van Hogeschool Windesheim en zit in de fase van productontwikkeling, demonstraties en marktonderzoek, met gecontroleerde pilots als volgende stap.
+
+Belangrijk om te weten:
+- Er zijn nog geen gepubliceerde prijzen.
+- Een koppeling met Sportlink bestaat nog niet; Omadence vervangt Sportlink of Voetbal.nl niet.
+- Een privacyverklaring voor de app is in voorbereiding.
+- Alle appschermen op de website tonen een fictieve voorbeeldclub.
+
+## Pagina's
+
+- [Homepage](https://www.omadence.nl/): wat de app doet per rol (bestuur, trainers, spelers, ouders), hoe een kennismaking verloopt, veelgestelde vragen en een formulier om een demo aan te vragen.
+- [Privacy op de website](https://www.omadence.nl/privacy.html): welke gegevens de website verwerkt.
+
+## Contact
+
+- Demo aanvragen: https://www.omadence.nl/#demo
+- E-mail: thijspostma4@gmail.com
